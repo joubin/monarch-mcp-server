@@ -79,6 +79,7 @@ Thumbs.db
 auth_tokens/
 sessions/
 .mm/
+data/
 monarch_session*
 mm_session*
 token.json
@@ -93,3 +94,4 @@ logs/
 tmp/
 temp/
 .tmp/
+*.backup

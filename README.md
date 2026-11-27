@@ -59,14 +59,86 @@ My MonarchMoney referral: https://www.monarchmoney.com/referral/ufmn0r83yf?r_sou
 
 4. **Restart Claude Desktop**
 
+### Alternative: Docker Setup
+
+If you prefer using Docker, you can run the MCP server in a container:
+
+#### Option 1: Docker Compose (Recommended)
+
+1. **Clone and start with Docker Compose**:
+   ```bash
+   git clone https://github.com/robcerda/monarch-mcp-server.git
+   cd monarch-mcp-server
+   docker-compose up -d --build
+   ```
+
+2. **View logs** (optional):
+   ```bash
+   docker-compose logs -f monarch-mcp
+   ```
+
+#### Option 2: Manual Docker Commands
+
+1. **Build the Docker image**:
+   ```bash
+   git clone https://github.com/robcerda/monarch-mcp-server.git
+   cd monarch-mcp-server
+   docker build -t monarch-mcp-server .
+   ```
+
+2. **Run the container with session persistence**:
+   ```bash
+   docker run -d --name monarch-mcp \
+     -v $(pwd)/data/.mm:/app/.mm \
+     -p 8080:8080 \
+     monarch-mcp-server
+   ```
+
+3. **Configure Claude Desktop for Docker**:
+   Add this to your Claude Desktop configuration file:
+   
+   **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+   
+   **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+   
+   ```json
+   {
+     "mcpServers": {
+       "Monarch Money": {
+         "command": "podman",
+         "args": [
+           "exec",
+           "-i",
+           "monarch-mcp",
+           "python",
+           "src/monarch_mcp_server/server.py"
+         ]
+       }
+     }
+   }
+   ```
+
+4. **Restart Claude Desktop**
+
 ### 2. One-Time Authentication Setup
 
 **Important**: For security and MFA support, authentication is done outside of Claude Desktop.
 
 Open Terminal and run:
+
+**For local installation**:
 ```bash
 cd /path/to/your/monarch-mcp-server
 python login_setup.py
+```
+
+**For Docker installation**:
+```bash
+# Docker Compose
+docker-compose exec monarch-mcp python login_setup.py
+
+# Or manual Docker
+docker exec -it monarch-mcp python login_setup.py
 ```
 
 Follow the prompts:

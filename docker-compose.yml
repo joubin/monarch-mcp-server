@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  monarch-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: monarch-mcp
+    volumes:
+      # Persist session data
+      - ./data/.mm:/app/.mm
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  session_data:
+    driver: local
